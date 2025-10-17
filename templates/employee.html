@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee List</title>
+    <link rel="stylesheet" href="../static/css/employee.css">
+</head>
+<body>
+    <h1>Employees</h1>
+    <input type="text" class="search-bar" placeholder="Search here..." onkeyup="filterTable()">
+    <table id="employeeTable">
+        <thead>
+            <tr>
+                <th>Sr.No.</th>
+                <th>Employee Code</th>
+                <th>Employee Name</th>
+                <th>Email Id</th>
+                <th>Mobile No</th>
+                <th>Department</th>
+                <th>Access Type</th>
+                <th>Access Level</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr onclick="navigateToDetails('1310535593')">
+                <td>1</td>
+                <td>1310535593</td>
+                <td>Vishnu Cable Network[Hathway]</td>
+                <td>vishnugupta12@gmail.com</td>
+                <td>0</td>
+                <td></td>
+                <td>TEAM MEMBER</td>
+                <td></td>
+                <td><span class="active">Active</span></td>
+            </tr>
+            <tr onclick="navigateToDetails('1320244064')">
+                <td>2</td>
+                <td>1320244064</td>
+                <td>Test Aligarh [DEN]</td>
+                <td>Abcd@denonline.in</td>
+                <td>0</td>
+                <td></td>
+                <td>TEAM MEMBER</td>
+                <td></td>
+                <td><span class="active">Active</span></td>
+            </tr>
+            <tr onclick="navigateToDetails('1286620840')">
+                <td>3</td>
+                <td>1286620840</td>
+                <td>ARPITA CABLE NETWORK[DEN]</td>
+                <td>abcd@denonline.com</td>
+                <td>0</td>
+                <td></td>
+                <td>TEAM MEMBER</td>
+                <td></td>
+                <td><span class="active">Active</span></td>
+            </tr>
+            <tr onclick="navigateToDetails('1183644512')">
+                <td>4</td>
+                <td>1183644512</td>
+                <td>HOTEL GRAND MERCURE GOPALANMALL[Hathway]</td>
+                <td>purchase.manager2@gopalanenterprises.com</td>
+                <td>0</td>
+                <td></td>
+                <td>TEAM MEMBER</td>
+                <td></td>
+                <td><span class="active">Active</span></td>
+            </tr>
+            <tr onclick="navigateToDetails('1382121101')">
+                <td>5</td>
+                <td>1382121101</td>
+                <td>JAI AMBEY CABLE NETWORK[DEN] Ambev Cable Networks Private Limited</td>
+                <td>dummy@denonline.in</td>
+                <td>9839959911</td>
+                <td></td>
+                <td>TEAM MEMBER</td>
+                <td></td>
+                <td><span class="active">Active</span></td>
+            </tr>
+            <tr onclick="navigateToDetails('1333363975')">
+                <td>6</td>
+                <td>1333363975</td>
+                <td>JYOTI CABLE NETWORK[DEN]</td>
+                <td>adithakur1190@gmail.com</td>
+                <td>0</td>
+                <td></td>
+                <td>TEAM MEMBER</td>
+                <td></td>
+                <td><span class="active">Active</span></td>
+            </tr>
+            <tr onclick="navigateToDetails('1320244392')">
+                <td>7</td>
+                <td>1320244392</td>
+                <td>TEST Ranchi[DEN]</td>
+                <td>Abcd@denonline.in</td>
+                <td>0</td>
+                <td></td>
+                <td>TEAM MEMBER</td>
+                <td></td>
+                <td><span class="active">Active</span></td>
+            </tr>
+            <tr onclick="navigateToDetails('132673704')">
+                <td>8</td>
+                <td>132673704</td>
+                <td>ADITYA SATELLITE SYSTEMS[Hathway]</td>
+                <td>adityacablenetwork@gmail.com</td>
+                <td>0</td>
+                <td></td>
+                <td>TEAM MEMBER</td>
+                <td></td>
+                <td><span class="active">Active</span></td>
+            </tr>
+            <tr onclick="navigateToDetails('1313564399')">
+                <td>9</td>
+                <td>1313564399</td>
+                <td>Anita Sri Cable Network[DEN]</td>
+                <td>abcd@denonline.com</td>
+                <td>0</td>
+                <td></td>
+                <td>TEAM MEMBER</td>
+                <td></td>
+                <td><span class="active">Active</span></td>
+            </tr>
+        </tbody>
+    </table>
+    <script src="../static/js/employee.js"></script>
+</body>
+</html>

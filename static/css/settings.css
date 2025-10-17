@@ -1,0 +1,164 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    height: 100vh;
+    background-color: #f5f5f5;
+}
+
+/* Sidebar */
+sidebar {
+    width: 230px;
+    height: 100vh;
+    background-color: #003366;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.sidebar .profile {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.sidebar .profile img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+.sidebar .profile h3 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.sidebar .profile p {
+   font-size: 12px;
+    margin: 0;
+}
+
+.sidebar .menu {
+    width: 100%;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+    position: relative;
+}
+
+.sidebar a i {
+    margin-right: 15px;
+    font-size: 16px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background-color: #004080;
+    border-left: 5px solid #00acee;
+    }
+
+.badge {
+    background-color: rgb(233, 21, 21);
+    color: white;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 50%;
+    position: absolute;
+    top: 12px;
+    right: 20px;
+}
+
+/* .sidebar .menu a .badge {
+    background-color: #ef4444;
+    color: white;
+    border-radius: 10px;
+    padding: 2px 8px;
+    font-size: 12px;
+    margin-left: auto;
+} */
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 20px;
+    background-color: white;
+    border-top: 2px solid #e91e63;
+    position: relative;
+}
+
+.main-content .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.main-content .header h1 {
+    font-size: 24px;
+    color: #333;
+}
+
+.main-content .logout {
+    display: flex;
+    align-items: center;
+    color: #666;
+    cursor: pointer;
+}
+
+.main-content .logout img {
+    width: 20px;
+    height: 20px;
+    margin-left: 5px;
+}
+
+.main-content .cards {
+    display: flex;
+    gap: 20px;
+}
+
+.main-content .card {
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 20px;
+    width: 200px;
+    height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.main-content .card:hover {
+    transform: scale(1.05);
+}
+
+.main-content .card img {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 10px;
+}
+
+.main-content .card span {
+    font-size: 16px;
+    color: #333;
+    text-align: center;
+}

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manager Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <link rel="stylesheet" href="../static/css/dashboard.css" />
+</head>
+<body>
+  <!-- Sidebar Component -->
+  <div class="sidebar">
+    <div class="profile">
+      <img src="https://cdn-icons-png.freepik.com/256/9505/9505872.png" alt="Profile Icon" />
+      <h3>HI</h3>
+    </div>
+    <div class="menu">
+      <a href="notifications.html"><i class="fas fa-bell"></i>Notification</a>
+      <a href="dashboard.html"><i class="fas fa-columns"></i>Dashboard</a>
+      <a href="manager_dashboard.html"><i class="fas fa-user-cog"></i>Manager Dashboard</a>
+      <a href="settings.html"><i class="fas fa-cog"></i>Settings</a>
+      <a href="globalsearch.html"><i class="fas fa-filter"></i>Global Search</a>
+      <a href="index.html"><i class="fas fa-sign-out-alt"></i>Logout</a>
+    </div>
+  </div>
+
+  <!-- Placeholder for the sidebar -->
+  <div id="sidebar-placeholder"></div>
+
+  <main>
+    <header class="main-header">
+      <div class="tabs">
+        <button class="tab active">My Workbench</button>
+        <button class="tab">Followups</button>
+        <button class="tab">My Team Tracking</button>
+      </div>
+      <div class="business-type">
+        <span class="label">Business Type</span>
+        <span class="chip">CATV <span class="close" onclick="removeChip(this)">×</span></span>
+      </div>
+      <div class="header-right">
+        <button class="btn Add-btn"> + Add Tickets</button>
+        <a href="../templates/index.html" class="btn logout-btn">Logout</a>
+        <a href="../templates/admin.html" class="btn admin-btn">Admin Panel</a>
+      </div>
+    </header>
+
+    <section class="stats-row">
+      <div class="stat-card open">
+        <div class="stat-value">0</div>
+        <div class="stat-label">Open Tickets <i class="fas fa-clock"></i></div>
+      </div>
+      <div class="stat-card overdue">
+        <div class="stat-value">0</div>
+        <div class="stat-label">Overdue Tickets <i class="fas fa-thumbs-down"></i></div>
+      </div>
+      <div class="stat-card high-priority">
+        <div class="stat-value">0</div>
+        <div class="stat-label">High Priority Tickets <i class="fas fa-times-circle"></i></div>
+      </div>
+      <div class="stat-card completed">
+        <div class="stat-value">0</div>
+        <div class="stat-label">Completed Tickets <i class="fas fa-thumbs-up"></i></div>
+      </div>
+    </section>
+
+    <section class="tickets-section">
+      <div class="tickets-header">
+        <h2>Open Tickets</h2>
+        <div class="tickets-actions">
+          <label>Ticket Open Date <input type="date" /></label>
+          <input type="text" placeholder="Search ticket no." />
+          <button class="filter-btn" title="Filter"><i class="fas fa-filter"></i></button>
+        </div>
+      </div>
+
+      <div class="tickets-table">
+        <div class="table-controls">
+          <label>show
+            <select>
+              <option>20</option>
+              <option>50</option>
+              <option>100</option>
+            </select>
+            entries
+          </label>
+          <span>showing 1 to 1 of 1 entries</span>
+        </div>
+
+        <div class="ticket-row">
+          <input type="checkbox" />
+          <span class="ticket-title">1. Hathway - ISTH2025050900042 | User Management | User Roles & Rights Management</span>
+          <span class="ticket-meta">Open Time : 00 May 2025 00:00 PM</span>
+          <span class="tag internal">Internal</span>
+          <span class="tag complaint">Complaint</span>
+          <span class="tag open">Open</span>
+          <span class="progress-bar" data-progress="0%">
+            <span style="width: 0%"></span>0%
+          </span>
+        </div>
+
+        <div class="table-pagination">
+          <button disabled>First</button>
+          <button disabled>Prev</button>
+          <button disabled>Next</button>
+          <button disabled>Last</button>
+        </div>
+      </div>
+
+      <button class="assign-btn" title="Assign to">Assign to</button>
+
+      <aside class="recent-activities">
+        <div class="recent-header">
+          <h3>Recent Activities</h3>
+          <span class="refresh" title="Refresh">↻</span>
+        </div>
+        <div class="activity-list">
+          <div class="activity">
+            <div>
+              Activity progress added<br />
+              Changed status to <b>Completed</b><br />
+              Completed <b>100 %</b> work<br />
+              Worked <b>00:15 hours</b>
+            </div>
+            <div class="activity-meta">
+              <span class="log-tag">LOG</span>
+              <span>09 May 2025</span>
+            </div>
+          </div>
+          <div class="activity">
+            <div>
+              Activity progress added<br />
+              Changed status to <b>Completed</b><br />
+              Completed <b>100 %</b> work<br />
+              Worked <b>00:15 hours</b>
+            </div>
+            <div class="activity-meta">
+              <span class="log-tag">LOG</span>
+              <span>09 May 2025</span>
+            </div>
+          </div>
+          <div class="activity">
+            <div>
+              Activity progress added<br />
+              Worked <b>00:15 hours</b>
+            </div>
+            <div class="activity-meta">
+              <span class="log-tag">LOG</span>
+              <span>09 May 2025</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Add Ticket Form Container -->
+      <div id="add-ticket-form"></div>
+
+    </section>
+  </main>
+
+  <script src="../static/js/dashboard.js"></script>
+  <script>
+    document.querySelector(".Add-btn").addEventListener("click", () => {
+      const container = document.getElementById("add-ticket-form");
+      container.style.display = "block";
+
+      fetch("../templates/add_ticket.html")
+        .then((response) => response.text())
+        .then((html) => {
+          container.innerHTML = `<div class='add-ticket-panel'><div style='text-align:right;'><button onclick=\"document.getElementById('add-ticket-form').style.display='none'\" style='font-size: 20px; border: none; background: none;'>&times;</button></div>${html}</div>`;
+        });
+    });
+  </script>
+</body>
+</html>

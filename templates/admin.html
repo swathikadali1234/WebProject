@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Task Manager</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../static/css/admin.css">
+</head>
+<body>
+    <!-- Sidebar Component (Updated) -->
+    <div class="sidebar">
+        <div class="profile">
+            <img src="https://cdn-icons-png.freepik.com/256/9505/9505872.png?ga=GA1.1.1713726969.1747372313&semt=ais_hybrid" alt="Profile Icon">
+            <h3>HI</h3>
+           
+        </div>
+        <div class="menu">
+            <a href="notifications.html" data-page="notifications"><i class="fas fa-bell"></i> Notification </span></a>
+            <a href="dashboard.html" data-page="dashboard"><i class="fas fa-columns"></i> Dashboard</a>
+            <a href="manager_dashboard.html" data-page="manager_dashboard"><i class="fas fa-user-cog"></i> Manager Dashboard</a>
+            <a href="settings.html" data-page="settings"><i class="fas fa-cog"></i> Settings</a>
+            <a href="globalsearch.html" data-page="global_search"><i class="fas fa-filter"></i> Global Search</a>
+            <a href="index.html" data-page="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            <h2>Admin Panel</h2>
+
+            <div id="error-message" class="error" style="display: none;"></div>
+            <div id="success-message" class="success" style="display: none;"></div>
+
+            <!-- Team Members Overview -->
+            <div class="admin-form">
+                <h3>Team Members Overview</h3>
+                <p>Total Members in Company: <span id="total-members">0</span></p>
+                <table id="team-members-table">
+                    <thead>
+                        <tr>
+                            <th>Team</th>
+                            <th>Number of Members</th>
+                        </tr>
+                    </thead>
+                    <tbody id="team-members-tbody"></tbody>
+                </table>
+            </div>
+
+            <!-- User Creation Form -->
+            <div class="admin-form">
+                <h3>Create New User</h3>
+                <form id="create-user-form">
+                    <input type="hidden" name="action" value="create_user">
+                    <input type="text" name="username" placeholder="Username" required>
+                    <input type="password" name="password" placeholder="Password" required>
+                    <input type="email" name="email" placeholder="Email" required>
+                    <select name="role" required>
+                        <option value="admin">Admin</option>
+                        <option value="user">User</option>
+                    </select>
+                    <select name="team_id">
+                        <option value="">No Team (Admin Only)</option>
+                        <!-- Teams will be populated by JavaScript -->
+                    </select>
+                    <button type="submit">Create User</button>
+                </form>
+            </div>
+
+            <!-- Ticket Creation Form -->
+            <div class="admin-form">
+                <h3>Create New Ticket</h3>
+                <form id="create-ticket-form">
+                    <input type="hidden" name="action" value="create_ticket">
+                    <input type="text" name="title" placeholder="Ticket Title" required>
+                    <textarea name="description" placeholder="Description"></textarea>
+                    <select name="priority" required>
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                    <select name="assigned_to_team" required>
+                        <!-- Teams will be populated by JavaScript -->
+                    </select>
+                    <button type="submit">Create Ticket</button>
+                </form>
+                <!-- Button Group for Ticket Created and Submit -->
+                <div id="button-group" class="button-group">
+                    <button id="ticket-created-btn" class="ticket-created-btn">Ticket Created</button>
+                    <button id="submit-message-btn" class="submit-btn">Submit</button>
+                </div>
+            </div>
+
+            <!-- Message Submission Form (Initially Hidden) -->
+            <div id="message-form-container" class="admin-form" style="display: none;">
+                <h3>Add Message to Ticket</h3>
+                <form id="submit-message-form">
+                    <input type="hidden" name="action" value="submit_message">
+                    <input type="hidden" id="message-ticket-id" name="ticket_id">
+                    <textarea name="message" placeholder="Enter your message" required></textarea>
+                    <button type="submit">Submit Message</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Notification System -->
+        <div class="notification-container">
+            <div id="notification-box" class="notification-box">
+                <div class="notification-header">
+                    <span>Notification</span>
+                    <span id="notification-count" class="notification-count"></span>
+                </div>
+                <div id="notification-list" class="notification-list"></div>
+                <div class="notification-footer">
+                    <button id="clear-notifications" class="clear-notifications">Clear all notifications</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../static/js/admin.js"></script>
+</body>
+</html>

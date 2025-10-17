@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications</title>
+    <!-- Font Awesome CDN for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Link to external CSS -->
+    <link rel="stylesheet" href="../static/css/notifications.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="profile">
+            <img src="https://cdn-icons-png.freepik.com/256/9505/9505872.png" alt="Profile Icon">
+            <h3>HI</h3>
+            
+        </div>
+        <div class="menu">
+            <a href="notifications.html" data-page="notifications" class="active"><i class="fas fa-bell"></i> Notification <span class="badge"></span></a>
+            <a href="dashboard.html" data-page="dashboard"><i class="fas fa-columns"></i> Dashboard</a>
+            <a href="manager_dashboard.html" data-page="manager_dashboard"><i class="fas fa-user-cog"></i> Manager Dashboard</a>
+            <a href="settings.html" data-page="settings"><i class="fas fa-cog"></i> Settings</a>
+            <a href="globalsearch.html" data-page="global_search"><i class="fas fa-filter"></i> Global Search</a>
+            <a href="index.html" data-page="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="notification-panel">
+            <div class="notification-header">
+                <h2>Notifications</h2>
+                <span class="badge">You have 6 New Notifications</span>
+            </div>
+            <div class="notification-list">
+                <!-- Notifications will be dynamically added here -->
+            </div>
+            <div class="notification-footer">
+                <button id="clear-notifications">Clear all notifications</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link to external JavaScript -->
+    <script src="../static/js/notifications.js"></script>
+</body>
+</html>

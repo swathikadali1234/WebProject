@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager's Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../static/css/manager_dashboard.css">
+</head>
+<body>
+    <!-- Sidebar Component -->
+    <div class="sidebar">
+        
+        <div class="profile">
+            <img src="https://cdn-icons-png.freepik.com/256/9505/9505872.png?ga=GA1.1.1713726969.1747372313&semt=ais_hybrid" alt="Profile Icon">
+            <h3>HI</h3>
+         
+        </div>
+        <div class="menu">
+            <a href="notifications.html" data-page="notifications"><i class="fas fa-bell"></i>Notification </a>
+            <a href="dashboard.html" data-page="dashboard"><i class="fas fa-columns"></i> Dashboard</a>
+            <a href="manager_dashboard.html" data-page="manager_dashboard" class="active"><i class="fas fa-user-cog"></i>Manager Dashboard</a>
+            <a href="settings.html" data-page="settings"><i class="fas fa-cog"></i>Settings</a>
+            <a href="globalsearch.html" data-page="global_search"><i class="fas fa-filter"></i> Global Search</a>
+            <a href="index.html" data-page="logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </div>
+
+    <!-- Manager's Dashboard Content -->
+    <div style="margin-left: 230px;">
+        <div class="header">
+            <h1>MANAGER'S DASHBOARD</h1>
+            <div>
+                <button id="my-workbench-btn">MY WORKBENCH</button>
+                <button id="followups-btn">FOLLOWUPS</button>
+                <button id="export-btn">EXPORT</button>
+                <button id="refresh-btn">REFRESH</button>
+                <button id="logout-btn">LOGOUT</button>
+            </div>
+        </div>
+        <div class="stats">
+            <div class="stat-card green">
+                <h2>0</h2>
+                <img src="https://cdn-icons-png.freepik.com/256/16799/16799608.png?ga=GA1.1.1617005059.1748091659&semt=ais_hybrid" width="30" height="30">
+                <p>TOTAL TICKETS</p>
+            </div>
+            <div class="stat-card red">
+                <h2>0</h2>
+                <img src="https://cdn-icons-png.freepik.com/256/5569/5569589.png?ga=GA1.1.1617005059.1748091659&semt=ais_hybrid" width="30" height="30">
+                <p>NEED ATTENTION<br>OVERDUE TICKETS</p>
+            </div>
+            <div class="stat-card yellow">
+                <h2>0</h2>
+                <img src="https://cdn-icons-png.freepik.com/256/10023/10023923.png?ga=GA1.1.1617005059.1748091659&semt=ais_hybrid" width="30" height="30">
+                <p>MONITOR STATUS<br>TAT GOING TO EXPIRE IN NEXT 1 HOUR</p>
+            </div>
+        </div>
+        <div class="main-content">
+            <h2>TOTAL DASHBOARD</h2>
+            <div class="filters">
+                <input type="date" placeholder="Start Date mm/dd/yyyy">
+                <input type="date" placeholder="End Date mm/dd/yyyy">
+                <input type="text" placeholder="Search ticket no.">
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>MANAGER</th>
+                        <th>OPEN</th>
+                        <th>OVERDUE</th>
+                        <th>COMPLETED</th>
+                        <th>ESCALATED</th>
+                        <th>TAT%</th>
+                        <th>SLA</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1. OAP SUPPORT L2</td>
+                        <td class="open">1</td>
+                        <td class="overdue">0</td>
+                        <td class="completed">0</td>
+                        <td class="escalated">0</td>
+                        <td class="tat">72.63%</td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="pie-chart-container">
+                <div class="pie-chart"></div>
+                <div class="legend">
+                    <div><span class="dot red"></span> Out of TAT 27.37%</div>
+                    <div><span class="dot green"></span> Within TAT 72.63%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../static/js/manager_dashboard.js"></script>
+</body>
+</html>
